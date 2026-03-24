@@ -1,0 +1,40 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+<section class="hero">
+  <span class="badge">Confirmation</span>
+  <h1>Request submitted successfully</h1>
+  <p>The server accepted the request, ran the business rules, and generated the values below. This page shows both the submitted data and the processed results.</p>
+</section>
+<section class="grid grid-2">
+  <div class="card">
+    <h2>Submitted Data</h2>
+    <div class="result-list">
+      <div class="k">Request Number</div><div><%= result.requestNumber %></div>
+      <div class="k">Submitted</div><div><%= result.submittedAt %></div>
+      <div class="k">Student</div><div><%= result.fullName %></div>
+      <div class="k">Student ID</div><div><%= result.studentId %></div>
+      <div class="k">Email</div><div><%= result.email %></div>
+      <div class="k">Program</div><div><%= result.programName %></div>
+      <div class="k">Service Type</div><div><%= result.serviceType %></div>
+      <div class="k">Urgency</div><div><%= result.urgency %></div>
+      <div class="k">Preferred Contact</div><div><%= result.contactMethod %></div>
+      <div class="k">Description</div><div><%= result.description %></div>
+      <div class="k">Uploaded File</div><div><%= result.fileName %></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Processed Output</h2>
+    <div class="result-list">
+      <div class="k">Estimated Response</div><div><%= result.estimatedResponse %></div>
+      <div class="k">Service Fee</div><div>$<%= result.serviceFee.toFixed(2) %></div>
+      <div class="k">Status Message</div><div><%= result.statusMessage %></div>
+      <div class="k">Summary</div><div><%= result.summaryMessage %></div>
+    </div>
+    <% if (result.imageDataUrl) { %>
+      <h3 style="margin-top:22px;">Uploaded Student Card Preview</h3>
+      <img class="preview" src="<%= result.imageDataUrl %>" alt="Uploaded student card preview">
+    <% } %>
+    <div style="margin-top:22px;"><a class="btn" href="/request">Submit Another Request</a></div>
+  </div>
+</section>
+<%- include('partials/footer') %>

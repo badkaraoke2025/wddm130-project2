@@ -1,0 +1,83 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+<section class="hero">
+  <span class="badge">Service request form</span>
+  <h1>Submit a student service request</h1>
+  <p>All validation is server-side. If there are errors, this same page re-renders with the earlier values preserved so the user does not have to start over.</p>
+</section>
+<section class="grid grid-2">
+  <div class="card">
+    <% if (errors && errors.length) { %>
+      <div class="errors">
+        <strong>Please fix the following:</strong>
+        <ul>
+          <% errors.forEach(function(error) { %><li><%= error.msg %></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+    <form method="POST" action="/request" enctype="multipart/form-data">
+      <div class="form-grid">
+        <label for="fullName">Student Full Name</label>
+        <input id="fullName" type="text" name="fullName" value="<%= data.fullName || '' %>" placeholder="First Last">
+
+        <label for="studentId">Student ID</label>
+        <input id="studentId" type="text" name="studentId" value="<%= data.studentId || '' %>" placeholder="123-456-7890">
+
+        <label for="email">Email Address</label>
+        <input id="email" type="email" name="email" value="<%= data.email || '' %>" placeholder="student@college.ca">
+
+        <label for="programName">Program Name</label>
+        <input id="programName" type="text" name="programName" value="<%= data.programName || '' %>" placeholder="Web Development">
+
+        <label for="serviceType">Service Type</label>
+        <select id="serviceType" name="serviceType">
+          <option value="">----- Select -----</option>
+          <option value="ID Card Replacement" <%= data.serviceType === 'ID Card Replacement' ? 'selected' : '' %>>ID Card Replacement</option>
+          <option value="Enrollment Letter" <%= data.serviceType === 'Enrollment Letter' ? 'selected' : '' %>>Enrollment Letter</option>
+          <option value="Timetable Help" <%= data.serviceType === 'Timetable Help' ? 'selected' : '' %>>Timetable Help</option>
+          <option value="Academic Support" <%= data.serviceType === 'Academic Support' ? 'selected' : '' %>>Academic Support</option>
+          <option value="Technical Help" <%= data.serviceType === 'Technical Help' ? 'selected' : '' %>>Technical Help</option>
+        </select>
+
+        <label>Urgency Level</label>
+        <div class="inline">
+          <label><input type="radio" name="urgency" value="Low" <%= data.urgency === 'Low' ? 'checked' : '' %>> Low</label>
+          <label><input type="radio" name="urgency" value="Medium" <%= data.urgency === 'Medium' ? 'checked' : '' %>> Medium</label>
+          <label><input type="radio" name="urgency" value="High" <%= data.urgency === 'High' ? 'checked' : '' %>> High</label>
+        </div>
+
+        <label for="description">Request Description</label>
+        <textarea id="description" name="description" placeholder="Describe the issue or request"><%= data.description || '' %></textarea>
+
+        <label>Preferred Contact</label>
+        <div class="inline">
+          <label><input type="radio" name="contactMethod" value="Email" <%= data.contactMethod === 'Email' ? 'checked' : '' %>> Email</label>
+          <label><input type="radio" name="contactMethod" value="Phone" <%= data.contactMethod === 'Phone' ? 'checked' : '' %>> Phone</label>
+        </div>
+
+        <label for="studentCard">Student Card Image</label>
+        <input id="studentCard" type="file" name="studentCard" accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp">
+
+        <div></div>
+        <div class="note">Allowed types: JPG, JPEG, PNG, GIF, WEBP. Student ID must use the format XXX-XXX-XXXX.</div>
+
+        <div></div>
+        <div class="actions"><button class="btn" type="submit">Submit Request</button></div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>What this form demonstrates</h2>
+    <p class="lead">This is not just a static form. The server receives the request, validates each important field, checks the uploaded file separately, and either re-renders this page with errors or renders a confirmation page with processed values.</p>
+    <p class="lead">The form keeps previously entered values after an error. That is deliberate. Forcing the user to retype everything would be sloppy.</p>
+    <h3>Business rules used</h3>
+    <ul class="service-list">
+      <li>ID Card Replacement → fee $25</li>
+      <li>Enrollment Letter → fee $10</li>
+      <li>Timetable Help / Academic Support → fee $0</li>
+      <li>Urgency level affects estimated response time</li>
+    </ul>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+<section class="hero">
+  <span class="badge">About this portal</span>
+  <h1>Purpose and design choices</h1>
+  <p>This project shows the move from static front-end pages to a server-rendered application. The focus is not a database or authentication system. The focus is routing, form handling, validation, processing, and one file upload feature.</p>
+</section>
+<section class="grid grid-2">
+  <div class="card">
+    <h2>What students do</h2>
+    <p class="lead">Students use the Service Request page to submit one request with supporting details. They enter their name, ID, email, program, service type, urgency, description, preferred contact method, and a student card image.</p>
+    <p class="lead">The server checks the values, rejects invalid input, preserves earlier entries, and re-renders the page with errors when needed.</p>
+  </div>
+  <div class="card">
+    <h2>What the server does</h2>
+    <p class="lead">After a valid submission, the server computes a request number, estimated response time, fee, status message, and submission timestamp. It also renders the uploaded image back using a data URL rather than depending on persistent file storage.</p>
+    <p class="lead">That last part matters for Vercel. Disk writes are not a safe assumption there.</p>
+  </div>
+</section>
+<%- include('partials/footer') %>

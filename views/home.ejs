@@ -1,0 +1,32 @@
+
+<%- include('partials/header', { pageTitle: pageTitle, currentPage: currentPage }) %>
+<section class="hero">
+  <span class="badge">Server-side web application</span>
+  <h1>Submit common student service requests in one place.</h1>
+  <p>This portal lets students browse services, send a request, upload one supporting student card image, and receive a confirmation page with processed details. No database is used. Everything is validated and handled on the server.</p>
+</section>
+<section class="info-strip">
+  <div class="mini"><h3>Routing</h3><p>Separate pages for Home, About, Request, and Confirmation using Express routes and EJS templates.</p></div>
+  <div class="mini"><h3>Validation</h3><p>Required fields, student ID format, email format, and file type are checked on the server.</p></div>
+  <div class="mini"><h3>Processing</h3><p>The app generates a request number, response estimate, fee, status message, timestamp, and summary.</p></div>
+</section>
+<section class="grid grid-2">
+  <div class="card">
+    <h2>Available Services</h2>
+    <ul class="service-list">
+      <li>ID Card Replacement</li>
+      <li>Enrollment Letter</li>
+      <li>Timetable Help</li>
+      <li>Academic Support</li>
+      <li>Technical Help</li>
+    </ul>
+    <p class="lead">The request form is intentionally simple. The point here is clean request flow: input, validation, processing, and result rendering.</p>
+    <a class="btn" href="/request">Start a Request</a>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <p class="lead">Students fill in one form, choose a service, set urgency, describe the issue, choose a contact method, and upload a student card image. If the submission is valid, the server returns a confirmation page with both submitted values and processed outputs.</p>
+    <p class="lead">This follows the project brief directly and builds on the earlier Lab 5/6 Express and EJS workflow.</p>
+  </div>
+</section>
+<%- include('partials/footer') %>
